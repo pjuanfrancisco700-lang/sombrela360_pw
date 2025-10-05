@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SOMBRELA 360</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    :root{ --bg:#F2F2F7; --card:#FFFFFF; --text:#111111; --muted:#6B7280; --accent:#007AFF; --accent-2:#34C759; --danger:#FF3B30; --warn:#FFCC00; --border:#E5E7EB; --shadow:0 12px 30px rgba(0,0,0,.08); --radius:22px; }
+    *{ box-sizing:border-box; } body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); }
+    .app{ max-width:980px; margin:0 auto; padding:16px; } .grid{ display:grid; grid-template-columns:1fr; gap:16px; } @media(min-width:740px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+    .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; }
+    .nav{ position:sticky; top:0; z-index:10; background:rgba(242,242,247,.82); backdrop-filter:saturate(180%) blur(18px); padding:12px 16px; border-bottom:1px solid var(--border); }
+    .nav-inner{ display:flex; align-items:center; justify-content:space-between; max-width:980px; margin:0 auto; gap:10px; } .brand{ display:flex; align-items:center; gap:10px; }
+    .brand .logo-img{ width:34px; height:34px; border-radius:10px; box-shadow:var(--shadow); } .brand h1{ font-size:16px; margin:0; font-weight:900; letter-spacing:.3px; }
+    .tabs{ display:flex; gap:12px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:8px 0; } .tabs::-webkit-scrollbar{ display:none; }
+    .tab-btn{ flex:0 0 auto; border:1.5px solid var(--border); background:#fff; color:#0f172a; padding:10px 16px; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,.06); cursor:pointer; font-weight:800; font-size:16px; letter-spacing:.2px; transition:all .18s ease; }
+    .tab-btn:hover{ transform:translateY(-1px); } .tab-btn:active{ transform:translateY(0); } .tab-btn.active{ border-color:#0A84FF; color:#0A84FF; box-shadow:0 0 0 3px rgba(10,132,255,.15), 0 8px 20px rgba(0,0,0,.06); }
+    .login-wrap{ min-height:100dvh; display:grid; place-items:center; padding:16px; } .login{ width:100%; max-width:420px; background:var(--card); border:1px solid var(--border); border-radius:28px; box-shadow:var(--shadow); padding:22px; text-align:center; }
+    .hero-img{ width:96px; height:96px; margin:6px auto 8px; border-radius:22px; object-fit:cover; box-shadow:var(--shadow); }
+    .progress{ background:#E5E7EB; border-radius:999px; height:14px; overflow:hidden; border:1px solid var(--border); } .progress>div{ height:100%; width:0%; background:var(--accent-2); transition:width .4s ease, background .3s ease; border-radius:999px; }
+    .kpi{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow); }
+    .kpi .big{ font-size:22px; font-weight:900; font-variation-settings:'wght' 900; } .kpi .sub{ color:var(--muted); font-size:12px; }
+    .pill{ border:1px solid var(--border); background:#F1F5F9; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; color:#475569; }
+    .hidden{display:none!important} .helper{ color:#6B7280; font-size:12px; }
+    @media print{ .nav, .no-print{ display:none!important; } body{ background:white; } .card{ border:1px solid #ddd; } }
+    label{ display:block; margin-bottom:6px; color:#334155; font-weight:700; font-size:12px; letter-spacing:.3px; }
+    input,select{ width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:14px; background:#fff; font-size:15px; transition:border-color .18s, box-shadow .18s; }
+    input:focus,select:focus{ outline:none; border-color:#0A84FF; box-shadow:0 0 0 4px rgba(10,132,255,.15); }
+    .row{ display:grid; gap:12px; } @media(min-width:560px){ .row.two{ grid-template-columns:1fr 1fr;} }
+    .btn{ background:var(--accent); color:white; border-radius:14px; padding:12px 16px; font-weight:800; border:1px solid transparent; cursor:pointer; }
+    .btn:hover{ filter:brightness(1.03); } .btn:active{ transform:translateY(1px); } .btn.ghost{ background:#fff; color:#0A84FF; border-color:#BBD7FF; }
+  </style>
+
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SOMBRELA 360">
+  <meta name="theme-color" content="#ffffff">
+
+</head>
+<body>
+  <section id="login-screen" class="login-wrap">
+    <div class="login">
+      <img class="hero-img" src="logo-sombrela360.jpg" alt="Sombrela 360" />
+      <h2>SOMBRELA 360</h2>
+      <p>Ingresa tu <b>Ruta</b> y <b>Contraseña</b>.</p>
+      <div class="row">
+        <div>
+          <label for="ruta">RUTA</label>
+          <input id="ruta" placeholder="17029" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="pass">Contraseña</label>
+          <input id="pass" type="password" placeholder="12345" />
+        </div>
+        <div style="text-align:left">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:600">
+            <input id="remember" type="checkbox" style="width:auto"> Recordarme
+          </label>
+        </div>
+        <div>
+          <button class="btn" onclick="handleLogin()">Ingresar</button>
+        </div>
+        <div class="helper">Contraseña por defecto: <b>12345</b> (del 1 al 5).</div>
+      </div>
+    </div>
+  </section>
+  <div id="app" style="display:none">
+    <div class="nav no-print">
+      <div class="nav-inner">
+        <div class="brand">
+          <img class="logo-img" src="logo-sombrela360.jpg" alt="Sombrela 360" />
+          <h1>SOMBRELA 360</h1>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">Dashboard</button>
+          <button class="tab-btn" data-tab="registro" onclick="switchTab('registro', this)">Registro</button>
+          <button class="tab-btn" data-tab="cliente" onclick="switchTab('cliente', this)">Cliente nuevo</button>
+          <button class="tab-btn" data-tab="config" onclick="switchTab('config', this)">Configuración</button>
+          <button class="tab-btn" onclick="logout()">Salir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app">
+      <section id="tab-dashboard">
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+          <div style="display:flex; align-items:center; gap:10px">
+            <img class="logo-img" src="logo-sombrela360.jpg" alt="Sombrela 360" style="width:44px;height:44px;border-radius:12px"/>
+            <div style="font-weight:900; font-size:18px; line-height:1">SOMBRELA<br><span style="font-weight:800; font-size:14px">360</span></div>
+          </div>
+          <button class="btn ghost" onclick="exportarPDF()">Generar PDF</button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Presupuesto General</h3>
+            <div class="kpi">
+              <div><div class="sub">Asignado</div><div class="big" id="kpi-presupuesto">Q0.00</div></div>
+              <div><div class="sub">Vendido</div><div class="big" id="kpi-vendido">Q0.00</div></div>
+              <div><div class="sub">Faltante</div><div class="big" id="kpi-faltante">Q0.00</div></div>
+            </div>
+            <div class="progress"><div id="progress-general"></div></div>
+            <div class="muteline"><span>Total vendido: <b id="ml-vendido">Q0.00</b></span><span>Faltante: <b id="ml-faltante">Q0.00</b></span></div>
+          </div>
+          <div class="card">
+            <h3>Indicadores Generales</h3>
+            <div class="row two">
+              <div class="kpi"><div><div class="sub">Avance general</div><div class="big" id="kpi-avance">0%</div></div><div><div class="sub">Proyección cierre</div><div class="big" id="kpi-proy">Q0.00</div></div></div>
+              <div class="kpi"><div><div class="sub">Promedio diario real</div><div class="big" id="kpi-prom-real">Q0.00</div></div><div><div class="sub">Promedio diario necesario</div><div class="big" id="kpi-prom-nec">Q0.00</div></div></div>
+            </div>
+            <div class="helper" id="estado-text">Aún lejos, impulsa ventas</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between"><h3>Ventas con Congelador</h3><span class="pill" id="badge-cong">0 clientes</span></div>
+            <div class="row two">
+              <div class="kpi"><div><div class="sub">Vendido</div><div class="big" id="kpi-cong-vendido">Q0.00</div></div></div>
+              <div class="kpi"><div><div class="sub">Clientes atendidos</div><div class="big" id="kpi-cong-clientes">0</div></div></div>
+            </div>
+            <div class="row two">
+              <div class="kpi"><div><div class="sub">% del Presupuesto Gral.</div><div class="big" id="kpi-cong-avance">0%</div></div></div>
+              <div class="kpi"><div><div class="sub">Proyección cierre</div><div class="big" id="kpi-cong-proy">Q0.00</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between"><h3>Ventas sin Congelador (Cuota fija Q400)</h3><span class="pill" id="badge-sin">0 clientes</span></div>
+            <div class="row two">
+              <div class="kpi"><div><div class="sub">Vendido</div><div class="big" id="kpi-sin-vendido">Q0.00</div></div></div>
+              <div class="kpi"><div><div class="sub">Clientes atendidos</div><div class="big" id="kpi-sin-clientes">0</div></div></div>
+            </div>
+            <div class="row two">
+              <div class="kpi"><div><div class="sub">Avance a cuota (Q400)</div><div class="big" id="kpi-sin-avance">0%</div></div></div>
+              <div class="kpi"><div><div class="sub">Proyección cierre</div><div class="big" id="kpi-sin-proy">Q0.00</div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tab-registro" style="display:none">
+        <div class="card">
+          <h3>Registrar venta</h3>
+          <div class="row two">
+            <div>
+              <label>Tipo</label>
+              <select id="reg-tipo" onchange="refreshClienteSelect()">
+                <option value="cong">Con congelador</option>
+                <option value="sin">Sin congelador</option>
+              </select>
+            </div>
+            <div>
+              <label>Fecha</label>
+              <input id="reg-fecha" type="date" />
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label>Cliente</label>
+              <select id="reg-cliente"></select>
+            </div>
+            <div>
+              <label>Monto (Q)</label>
+              <input id="reg-monto" type="number" inputmode="decimal" placeholder="100" />
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:10px">
+            <button class="btn" onclick="agregarVenta()">Agregar</button>
+            <button class="btn ghost" onclick="deshacerUltimaVenta()">Deshacer última</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Historial reciente</h3>
+          <div id="historial"></div>
+        </div>
+      </section>
+
+      <section id="tab-cliente" style="display:none">
+        <div class="card">
+          <h3>Crear cliente</h3>
+          <div class="row two">
+            <div>
+              <label>Nombre del negocio</label>
+              <input id="new-nombre" placeholder="Tienda Ejemplo" />
+            </div>
+            <div>
+              <label>Tipo</label>
+              <select id="new-tipo">
+                <option value="cong">Con congelador</option>
+                <option value="sin">Sin congelador</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:10px; align-items:center">
+            <button class="btn" onclick="crearCliente()">Agregar cliente</button>
+            <button class="btn ghost" onclick="toggleListados()" id="btn-toggle-listas">Mostrar listados</button>
+            <span class="helper">(Ocultos por defecto para una vista más profesional)</span>
+          </div>
+        </div>
+        <div class="grid hidden" id="listas-wrap">
+          <div class="card">
+            <h3>Listado A — Con congelador</h3>
+            <ul id="lista-cong"></ul>
+          </div>
+          <div class="card">
+            <h3>Listado B — Sin congelador</h3>
+            <ul id="lista-sin"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-config" style="display:none">
+        <div class="card">
+          <h3>Periodo y presupuestos</h3>
+          <div class="row two">
+            <div>
+              <label>Mes</label>
+              <select id="cfg-mes"></select>
+            </div>
+            <div>
+              <label>Año</label>
+              <select id="cfg-anio"></select>
+            </div>
+          </div>
+          <div class="row two" style="margin-top:8px">
+            <div>
+              <label>Presupuesto general (Q)</label>
+              <input id="cfg-presupuesto" type="number" inputmode="decimal" placeholder="0" />
+            </div>
+            <div>
+              <label>Ventas sin congelador — cuota fija</label>
+              <input value="400" disabled />
+            </div>
+          </div>
+          <div class="row two" style="margin-top:8px">
+            <div>
+              <label>Días hábiles</label>
+              <input id="cfg-dias" type="number" inputmode="numeric" placeholder="27" />
+            </div>
+            <div>
+              <label>Ruta activa</label>
+              <input id="cfg-ruta" disabled />
+            </div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:10px">
+            <button class="btn" onclick="aplicarConfig()">Aplicar</button>
+            <button class="btn ghost" onclick="resetMes()">Reiniciar mes</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const BASE_RUTAS = {
+      "17029": { nombre:"Ventas con congelador", a:["Caseta Azul (Ixcanal)","Super 24 Sanarate Centro","Tienda Norma (Ixcanal)","Tienda Mónica","Tienda Helados Flor","Tienda y Librería Compu Game","Tienda Marissa 2","Tienda Magaly","Tienda Marissa","Super 24 Minerva","Super 24 El Rancho","Librería AMC"], b:["Variedades Génesis","Comedor Mary","Tienda Yanira","H&S","Tienda Escobar","Tienda San José","Tienda Sanic"] },
+      "17030": { nombre:"Ventas con congelador", a:["Super 24 Conacaston Sanarate","super 24 El Rancho 3"], b:["Internet Velasquez","Tienda Kleidy","Negocios Estrada","CR GYM"] },
+      "17031": { nombre:"Ventas con congelador", a:[], b:[] },
+      "17032": { nombre:"Ventas con congelador", a:[], b:[] },
+      "17033": { nombre:"Ventas con congelador", a:[], b:[] },
+      "17034": { nombre:"Ventas con congelador", a:[], b:[] },
+      "17035": { nombre:"Ventas con congelador", a:[], b:[] },
+    };
+    const PASS_DEF = "12345";
+    let state = { ruta:null, periodo:{mes:new Date().getMonth()+1, anio:new Date().getFullYear(), diasHabiles:27}, presupuesto:0, cuotaSin:400, ventas:{cong:[], sin:[]}, clientes:{a:[], b:[]} };
+    const qtz=v=>`Q${Number(v||0).toLocaleString('es-GT',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+    const pct=v=>`${(v*100).toFixed(1)}%`;
+    const todayISO=()=> new Date().toISOString().slice(0,10);
+    function storageKey(){ return `sombrela360:${state.ruta}:${state.periodo.anio}-${String(state.periodo.mes).padStart(2,'0')}`; }
+    function loadRouteData(ruta){ const base=BASE_RUTAS[ruta]; if(!base) return null; const now=new Date(); const key=`sombrela360:${ruta}:${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`; const raw=localStorage.getItem(key); if(raw) return JSON.parse(raw); return { ruta, periodo:{mes:now.getMonth()+1, anio:now.getFullYear(), diasHabiles:27}, presupuesto:0, cuotaSin:400, ventas:{cong:[], sin:[]}, clientes:{a:[...base.a], b:[...base.b]} }; }
+    function saveRouteData(){ localStorage.setItem(storageKey(), JSON.stringify(state)); }
+    function handleLogin(){ const ruta=document.getElementById('ruta').value.trim(); const pass=document.getElementById('pass').value.trim(); const remember=document.getElementById('remember').checked; if(!ruta){ alert('Ingresa una RUTA (ej. 17029)'); return; } if(pass!==PASS_DEF){ alert('Contraseña incorrecta'); return; } const data=loadRouteData(ruta); if(!data){ alert('Ruta no registrada'); return; } state=data; if(remember){ localStorage.setItem('sombrela360:lastRoute', ruta); } document.getElementById('login-screen').style.display='none'; document.getElementById('app').style.display='block'; initApp(); }
+    function logout(){ document.getElementById('app').style.display='none'; document.getElementById('login-screen').style.display='grid'; }
+    function switchTab(id,btn){ ['dashboard','registro','cliente','config'].forEach(t=>{ document.getElementById(`tab-${t}`).style.display=(t===id)?'block':'none'; }); document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); if(id==='registro'){ setToday(); refreshClienteSelect(); renderHistorial(); } if(id==='cliente'){ renderListados(); } if(id==='dashboard'){ recalcKpis(); } if(id==='config'){ fillConfigForm(); } }
+    function initApp(){ recalcKpis(); setToday(); refreshClienteSelect(); renderHistorial(); renderListados(); fillConfigForm(); document.getElementById('cfg-ruta').value = state.ruta; const pref = localStorage.getItem('sombrela360:showLists'); const wrap = document.getElementById('listas-wrap'); const btn  = document.getElementById('btn-toggle-listas'); const show = pref === 'true'; if(show){ wrap.classList.remove('hidden'); if(btn) btn.textContent='Ocultar listados'; } }
+    function setToday(){ const f=document.getElementById('reg-fecha'); if(f) f.value = todayISO(); }
+    function refreshClienteSelect(){ const tipo=document.getElementById('reg-tipo').value; const sel=document.getElementById('reg-cliente'); const arr=(tipo==='cong')? state.clientes.a : state.clientes.b; sel.innerHTML = arr.map(n=>`<option>${n}</option>`).join(''); }
+    function agregarVenta(){ const tipo=document.getElementById('reg-tipo').value; const cliente=document.getElementById('reg-cliente').value; const fecha=document.getElementById('reg-fecha').value || todayISO(); const monto=Number(document.getElementById('reg-monto').value||0); if(!cliente||!monto){ alert('Completa cliente y monto'); return; } const venta={cliente,fechaISO:fecha,monto}; state.ventas[tipo].push(venta); document.getElementById('reg-monto').value=''; saveRouteData(); renderHistorial(); recalcKpis(); }
+    function deshacerUltimaVenta(){ const tipo=document.getElementById('reg-tipo').value; if(state.ventas[tipo].length===0){ alert('No hay ventas para deshacer'); return; } state.ventas[tipo].pop(); saveRouteData(); renderHistorial(); recalcKpis(); }
+    function renderHistorial(){ const list=[...state.ventas.cong.map(v=>({...v,tipo:'Con congelador'})), ...state.ventas.sin.map(v=>({...v,tipo:'Sin congelador'}))].sort((a,b)=> b.fechaISO.localeCompare(a.fechaISO)); const html=list.slice(0,40).map(v=>`<div class="kpi"><div><div class="sub">${v.tipo} — ${v.fechaISO}</div><div class="big">${v.cliente}</div></div><div class="big">${qtz(v.monto)}</div></div>`).join(''); document.getElementById('historial').innerHTML = html || '<div class="helper">Sin ventas registradas aún.</div>'; }
+    function crearCliente(){ const nombre=document.getElementById('new-nombre').value.trim(); const tipo=document.getElementById('new-tipo').value; if(!nombre){ alert('Escribe el nombre del negocio'); return; } if(tipo==='cong'){ state.clientes.a.push(nombre); } else { state.clientes.b.push(nombre); } document.getElementById('new-nombre').value=''; refreshClienteSelect(); renderListados(); saveRouteData(); }
+    function renderListados(){ document.getElementById('lista-cong').innerHTML = state.clientes.a.map(n=>`<li>${n}</li>`).join(''); document.getElementById('lista-sin').innerHTML  = state.clientes.b.map(n=>`<li>${n}</li>`).join(''); }
+    function toggleListados(){ const wrap=document.getElementById('listas-wrap'); const btn=document.getElementById('btn-toggle-listas'); const isHidden=wrap.classList.toggle('hidden'); btn.textContent = isHidden ? 'Mostrar listados' : 'Ocultar listados'; localStorage.setItem('sombrela360:showLists', (!isHidden).toString()); }
+    function fillConfigForm(){ const selMes=document.getElementById('cfg-mes'); const selAnio=document.getElementById('cfg-anio'); if(selMes.options.length===0){ const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']; meses.forEach((m,i)=> selMes.add(new Option(m, i+1))); } if(selAnio.options.length===0){ const y=new Date().getFullYear(); for(let k=y-1;k<=y+2;k++) selAnio.add(new Option(k,k)); } selMes.value=state.periodo.mes; selAnio.value=state.periodo.anio; document.getElementById('cfg-presupuesto').value=state.presupuesto; document.getElementById('cfg-dias').value=state.periodo.diasHabiles; document.getElementById('cfg-ruta').value=state.ruta; }
+    function aplicarConfig(){ state.periodo.mes=Number(document.getElementById('cfg-mes').value); state.periodo.anio=Number(document.getElementById('cfg-anio').value); state.presupuesto=Number(document.getElementById('cfg-presupuesto').value||0); state.periodo.diasHabiles=Number(document.getElementById('cfg-dias').value||27); saveRouteData(); recalcKpis(); alert('Configuración aplicada'); }
+    function resetMes(){ if(!confirm('¿Reiniciar ventas del mes para esta ruta?')) return; state.ventas={cong:[], sin:[]}; saveRouteData(); recalcKpis(); renderHistorial(); }
+    function sum(arr){return arr.reduce((a,b)=> a + Number(b.monto||0), 0);}    
+    function recalcKpis(){
+      const vendidoCong = sum(state.ventas.cong);
+      const vendidoSin  = sum(state.ventas.sin);
+      const vendidoTotal = vendidoCong + vendidoSin;
+      const pres = Number(state.presupuesto||0);
+      const faltante = Math.max(0, pres - vendidoTotal);
+      const avance = pres>0 ? (vendidoTotal/pres) : 0;
+
+      const dias = Number(state.periodo.diasHabiles||27);
+      const hoy = new Date();
+      const dia = Math.min(dias, hoy.getDate());
+      const promReal = vendidoTotal / Math.max(1,dia);
+      const promNec  = pres>0 ? Math.max(0, (pres - vendidoTotal) / Math.max(1, dias - dia)) : 0;
+      const proy     = promReal * dias;
+
+      const ratioCong = vendidoTotal>0 ? vendidoCong/vendidoTotal : 0.5;
+      const proyCong  = proy * ratioCong;
+      const proySin   = proy * (1-ratioCong);
+      const avanceSin = state.cuotaSin>0 ? (vendidoSin/state.cuotaSin) : 0;
+
+      document.getElementById('kpi-presupuesto').innerText = qtz(pres);
+      document.getElementById('kpi-vendido').innerText = qtz(vendidoTotal);
+      document.getElementById('ml-vendido').innerText = qtz(vendidoTotal);
+      document.getElementById('kpi-faltante').innerText = qtz(faltante);
+      document.getElementById('ml-faltante').innerText = qtz(faltante);
+      document.getElementById('kpi-avance').innerText = pct(avance);
+      document.getElementById('kpi-proy').innerText   = qtz(proy);
+      document.getElementById('kpi-prom-real').innerText = qtz(promReal);
+      document.getElementById('kpi-prom-nec').innerText  = qtz(promNec);
+      const bar = document.getElementById('progress-general');
+      bar.style.width = Math.min(100, avance*100) + '%';
+      bar.style.background = avance>=1 ? 'var(--accent-2)' : (avance>=0.6 ? 'var(--warn)' : 'var(--danger)');
+      const estado = document.getElementById('estado-text');
+      if(estado){ estado.textContent = avance>=1 ? '¡Meta cumplida!' : (avance>=0.6 ? 'Casi llegas, mantén ritmo' : 'Aún lejos, impulsa ventas'); }
+
+      const congCli = new Set(state.ventas.cong.map(v=>v.cliente)).size;
+      document.getElementById('kpi-cong-vendido').innerText = qtz(vendidoCong);
+      document.getElementById('kpi-cong-clientes').innerText = congCli;
+      document.getElementById('kpi-cong-avance').innerText = pres>0 ? pct(vendidoCong/pres) : '0%';
+      document.getElementById('kpi-cong-proy').innerText = qtz(proyCong);
+      const badgeCong = document.getElementById('badge-cong'); if(badgeCong) badgeCong.innerText = `${congCli} clientes`;
+
+      const sinCli = new Set(state.ventas.sin.map(v=>v.cliente)).size;
+      document.getElementById('kpi-sin-vendido').innerText = qtz(vendidoSin);
+      document.getElementById('kpi-sin-clientes').innerText = sinCli;
+      document.getElementById('kpi-sin-avance').innerText = pct(avanceSin);
+      document.getElementById('kpi-sin-proy').innerText = qtz(proySin);
+      const badgeSin = document.getElementById('badge-sin'); if(badgeSin) badgeSin.innerText = `${sinCli} clientes`;
+    }
+
+    // Exportar PDF
+    function exportarPDF(){ window.print(); }
+
+    // Exponer globales para los onclick inline
+    Object.assign(window, { handleLogin, logout, switchTab, exportarPDF, agregarVenta, deshacerUltimaVenta, crearCliente, toggleListados, aplicarConfig, resetMes });
+
+    // Smoke tests (consola)
+    (function runSmokeTests(){
+      try{
+        console.group('SOMBRELA 360 — Smoke tests');
+        console.assert(typeof window.handleLogin === 'function', 'handleLogin debe estar definida y ser global');
+        ['switchTab','logout','exportarPDF','agregarVenta','deshacerUltimaVenta','crearCliente','toggleListados','aplicarConfig','resetMes']
+          .forEach(fn=>console.assert(typeof window[fn] === 'function', `${fn} debe estar definida y ser global`));
+        const rutas = ['17029','17030','17031','17032','17033','17034','17035'];
+        rutas.forEach(r=>console.assert(r in BASE_RUTAS, `Ruta ${r} debe existir`));
+        const snapshot = JSON.stringify(state);
+        state.presupuesto = 1000; state.ventas={cong:[{cliente:'Dummy',fechaISO:todayISO(),monto:200}], sin:[{cliente:'Dummy2',fechaISO:todayISO(),monto:100}]};
+        try{ recalcKpis(); console.log('recalcKpis OK'); }catch(e){ console.error('recalcKpis lanzó error', e); }
+        state = JSON.parse(snapshot);
+        console.log('Smoke tests finalizados');
+        console.groupEnd();
+      }catch(e){ console.error('Smoke tests error', e); }
+    })();
+
+    // Prefill + Enter para login
+    (function(){
+      const last=localStorage.getItem('sombrela360:lastRoute'); if(last){ const r=document.getElementById('ruta'); if(r) r.value=last; }
+      const pass=document.getElementById('pass'); if(pass){ pass.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ handleLogin(); } }); }
+    })();
+  </script>
+</body>
+</html>
